@@ -13,8 +13,17 @@ stage: int = 0
 
 
 def send_result(value):
-    client = udp_client.SimpleUDPClient("127.0.0.1", 9000)
-    client.send_message("/avatar/parameters/res", value)
+
+    digits = list(str(value))
+    length = len(digits)
+    address = "/avatar/parameters/res_0"
+
+    for i in range(len(digits)):
+        length = length - 1
+        print(digits[length])
+        address_builder = address + str(i+1)
+        client = udp_client.SimpleUDPClient("127.0.0.1", 9000)
+        client.send_message(address_builder, digits[length])
 
 def as_bool(value) -> bool:
     # OSC can deliver bools, ints, floats, or strings depending on sender
